@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanju L | UI/UX Designer & Developer Portfolio</title>
+    <meta name="description"
+        content="Sanju L - Freelance UI/UX Designer and Full Stack Developer. Crafting immersive, beautiful web applications with clean code and user-centric design.">
+    <meta name="keywords" content="UI/UX Designer, Web Developer, Portfolio, Sanju L, Freelance Designer">
+    <meta name="author" content="Sanju L">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Work+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Cursor Follow Glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <span class="logo-bracket">&lt;</span>Sanju<span class="logo-dot">.</span>L<span
+                    class="logo-bracket">/&gt;</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#about" class="nav-link" data-section="about">About</a>
+                <a href="#portfolio" class="nav-link" data-section="portfolio">Portfolio</a>
+                <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+                <span class="nav-indicator" id="navIndicator"></span>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="hero-badge anim-fade-up" data-delay="0">
+                    <span class="badge-dot"></span>
+                    Available for Freelance Work
+                </div>
+                <h1 class="hero-title anim-fade-up" data-delay="100">
+                    Hello, I'm<br>
+                    <span class="hero-name" id="typedName"></span>
+                    <span class="cursor-blink">|</span>
+                </h1>
+                <p class="hero-subtitle anim-fade-up" data-delay="200">
+                    I'm a Freelance <span class="text-gradient">UI/UX Designer</span> and <span
+                        class="text-gradient">Developer</span>.
+                    I strive to build immersive and beautiful web applications through carefully crafted
+                    code and user-centric design.
+                </p>
+                <div class="hero-cta anim-fade-up" data-delay="300">
+                    <a href="#contact" class="btn-primary">
+                        <span>Say Hello</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </a>
+                    <a href="#portfolio" class="btn-outline">
+                        <span>View Work</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="hero-stats anim-fade-up" data-delay="400">
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="2">0</h3>
+                        <span>Years+</span>
+                        <p>Experience</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="15">0</h3>
+                        <span>+</span>
+                        <p>Projects Done</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="10">0</h3>
+                        <span>+</span>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right anim-fade-left" data-delay="200">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-ring ring-1"></div>
+                    <div class="hero-image-ring ring-2"></div>
+                    <div class="hero-image-ring ring-3"></div>
+                    <div class="hero-image-container">
+                        <img src="profilenew.png" alt="Sanju L - UI/UX Designer & Developer" id="heroImage">
+                    </div>
+                    <!-- Floating Badges -->
+                    <div class="floating-badge badge-1 anim-float">
+                        <i class="fas fa-code"></i>
+                        <span>Developer</span>
+                    </div>
+                    <div class="floating-badge badge-2 anim-float" style="animation-delay: 1s;">
+                        <i class="fas fa-palette"></i>
+                        <span>Designer</span>
+                    </div>
+                    <div class="floating-badge badge-3 anim-float" style="animation-delay: 2s;">
+                        <i class="fas fa-star"></i>
+                        <span>Creative</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator anim-fade-up" data-delay="600">
+            <div class="mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-image anim-fade-right">
+                    <div class="about-img-wrapper">
+                        <img src="profilenew.png" alt="Sanju L Profile">
+                        <div class="about-img-decoration"></div>
+                    </div>
+                    <div class="experience-badge">
+                        <div class="exp-number">2+</div>
+                        <div class="exp-text">Years of<br>Experience</div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <div class="section-label anim-fade-up">
+                        <span class="label-line"></span>
+                        About Me
+                    </div>
+                    <h2 class="section-title anim-fade-up" data-delay="100">
+                        I am a Professional<br>
+                        <span class="text-gradient">User Experience</span> Designer
+                    </h2>
+                    <p class="about-text anim-fade-up" data-delay="200">
+                        I design and develop services for customers specializing in creating stylish,
+                        modern websites, web services and online stores. My passion is to design
+                        digital user experiences that are both beautiful and functional.
+                    </p>
+                    <p class="about-text anim-fade-up" data-delay="300">
+                        With expertise spanning UI/UX design, front-end development, and graphic design,
+                        I bring a holistic approach to every project, ensuring pixel-perfect results
+                        that exceed expectations.
+                    </p>
+                    <div class="about-buttons anim-fade-up" data-delay="400">
+                        <a href="#portfolio" class="btn-primary">
+                            <span>My Projects</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#" class="btn-outline" id="downloadCV">
+                            <span>Download CV</span>
+                            <i class="fas fa-download"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio-section" id="portfolio">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label anim-fade-up">
+                    <span class="label-line"></span>
+                    Portfolio
+                </div>
+                <h2 class="section-title anim-fade-up" data-delay="100">
+                    My Recent <span class="text-gradient">Projects</span>
+                </h2>
+                <p class="section-subtitle anim-fade-up" data-delay="200">
+                    Here are some of my works that I have done. If you want to see more, please contact me.
+                </p>
+            </div>
+
+            <!-- Portfolio Filter -->
+            <div class="portfolio-filter anim-fade-up" data-delay="250">
+                <button class="filter-btn active" data-filter="all">All Work</button>
+                <button class="filter-btn" data-filter="web">Web Development</button>
+                <button class="filter-btn" data-filter="poster">Poster Design</button>
+                <button class="filter-btn" data-filter="uiux">UI/UX Design</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="portfolio-grid" id="portfolioGrid">
+                <div class="portfolio-card anim-fade-up" data-category="web" data-delay="100">
+                    <div class="card-image">
+                        <img src="project 1.png" alt="MR Builders Website">
+                        <div class="card-overlay">
+                            <a href="https://mrbuilders.org/" target="_blank" class="overlay-btn">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Web Development</span>
+                        <h3>MR BUILDERS</h3>
+                        <p>A professional construction company website built with modern design principles and
+                            responsive layout.</p>
+                        <a href="https://mrbuilders.org/" target="_blank" class="card-link">
+                            Visit Project <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-card anim-fade-up" data-category="web" data-delay="200">
+                    <div class="card-image">
+                        <img src="project 2.png" alt="ICPECTS Conference">
+                        <div class="card-overlay">
+                            <a href="https://www.icpects2026.com/" target="_blank" class="overlay-btn">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Web Development</span>
+                        <h3>ICPECTS CONFERENCE</h3>
+                        <p>An international conference website with event scheduling, registration forms, and dynamic
+                            content management.</p>
+                        <a href="https://www.icpects2026.com/" target="_blank" class="card-link">
+                            Visit Project <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-card anim-fade-up" data-category="web" data-delay="300">
+                    <div class="card-image">
+                        <img src="coming soon.png" alt="Coming Soon Project">
+                        <div class="card-overlay">
+                            <a href="comingsoon.html" class="overlay-btn">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Web Development</span>
+                        <h3>UPCOMING PROJECT</h3>
+                        <p>An exciting new web project currently under development. Stay tuned for the big reveal!</p>
+                        <a href="comingsoon.html" class="card-link">
+                            Coming Soon <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="portfolio-card anim-fade-up" data-category="poster" data-delay="100">
+                    <div class="card-image poster-image">
+                        <img src="poster 1.jpeg" alt="DEIS Poster Design">
+                        <div class="card-overlay">
+                            <button class="overlay-btn" onclick="openLightbox(this)">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Poster Design</span>
+                        <h3>DEIS EVENT POSTER</h3>
+                        <p>A vibrant event poster designed to capture attention and convey key information effectively.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card anim-fade-up" data-category="poster" data-delay="200">
+                    <div class="card-image poster-image">
+                        <img src="poster 2 .jpeg" alt="DEIS Poster Design 2">
+                        <div class="card-overlay">
+                            <button class="overlay-btn" onclick="openLightbox(this)">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Poster Design</span>
+                        <h3>DEIS PROMOTIONAL</h3>
+                        <p>Creative promotional material designed with a modern aesthetic and bold typography.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card anim-fade-up" data-category="poster" data-delay="300">
+                    <div class="card-image poster-image">
+                        <img src="poster 3.png" alt="DEIS Poster Design 3">
+                        <div class="card-overlay">
+                            <button class="overlay-btn" onclick="openLightbox(this)">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Poster Design</span>
+                        <h3>DEIS CAMPAIGN</h3>
+                        <p>A visually striking campaign poster that combines artistic elements with clear messaging.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section" id="skills">
+        <div class="section-container">
+            <div class="skills-grid">
+                <div class="skills-info">
+                    <div class="section-label anim-fade-up">
+                        <span class="label-line"></span>
+                        My Skills
+                    </div>
+                    <h2 class="section-title anim-fade-up" data-delay="100">
+                        My <span class="text-gradient">Expertise</span> &<br>Technical Skills
+                    </h2>
+                    <p class="skills-text anim-fade-up" data-delay="200">
+                        I bring a diverse set of skills spanning design and development.
+                        From crafting pixel-perfect interfaces to building robust web applications,
+                        I have the tools and expertise to bring any digital vision to life.
+                    </p>
+                    <a href="#contact" class="btn-primary anim-fade-up" data-delay="300">
+                        <span>Let's Work Together</span>
+                        <i class="fas fa-handshake"></i>
+                    </a>
+                </div>
+                <div class="skills-bars">
+                    <div class="skill-item anim-fade-up" data-delay="100">
+                        <div class="skill-header">
+                            <div class="skill-icon"><i class="fas fa-pencil-ruler"></i></div>
+                            <span class="skill-name">UI/UX Design</span>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="70"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item anim-fade-up" data-delay="200">
+                        <div class="skill-header">
+                            <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                            <span class="skill-name">HTML5 & CSS3</span>
+                            <span class="skill-percent">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="95"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item anim-fade-up" data-delay="300">
+                        <div class="skill-header">
+                            <div class="skill-icon"><i class="fab fa-js-square"></i></div>
+                            <span class="skill-name">JavaScript</span>
+                            <span class="skill-percent">50%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="50"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item anim-fade-up" data-delay="400">
+                        <div class="skill-header">
+                            <div class="skill-icon"><i class="fas fa-paint-brush"></i></div>
+                            <span class="skill-name">Graphic Design</span>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="88"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item anim-fade-up" data-delay="500">
+                        <div class="skill-header">
+                            <div class="skill-icon"><i class="fas fa-microchip"></i></div>
+                            <span class="skill-name">Arduino / IoT</span>
+                            <span class="skill-percent">78%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="78"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item anim-fade-up" data-delay="600">
+                        <div class="skill-header">
+                            <div class="skill-icon"><i class="fab fa-react"></i></div>
+                            <span class="skill-name">React / Frameworks</span>
+                            <span class="skill-percent">20%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="20"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label anim-fade-up">
+                    <span class="label-line"></span>
+                    Testimonials
+                </div>
+                <h2 class="section-title anim-fade-up" data-delay="100">
+                    What <span class="text-gradient">Clients</span> Say
+                </h2>
+                <p class="section-subtitle anim-fade-up" data-delay="200">
+                    Real feedback from people I've had the pleasure of working with.
+                </p>
+            </div>
+
+            <div class="testimonials-carousel anim-fade-up" data-delay="300">
+                <div class="testimonials-track" id="testimonialsTrack">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Sanju delivered an outstanding website for our construction company. His attention to detail 
+                            and understanding of our brand was exceptional. The site is clean, fast, and our clients love it!"
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Rajesh Kumar</h4>
+                                <span>CEO, MR Builders</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "The conference website Sanju built was exactly what we needed. Registration flow was seamless, 
+                            the design was modern, and he was always responsive to our requests. Highly recommended!"
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Dr. Priya Sharma</h4>
+                                <span>Organizer, ICPECTS 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Sanju's poster designs for our college events were stunning. He captures the vibe perfectly 
+                            and delivers on time every single time. A true creative professional!"
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Arun Prakash</h4>
+                                <span>Event Coordinator, DEIS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Working with Sanju was a great experience. He transformed our vision into a beautiful 
+                            digital product. His UI/UX skills are top-notch and he truly cares about the end user."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Meena Lakshmi</h4>
+                                <span>Startup Founder</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 5 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Sanju redesigned our entire online presence and the results were incredible. Traffic increased 
+                            by 40% and our customers constantly compliment the new look. Exceptional talent!"
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Vikram Sundaram</h4>
+                                <span>Business Owner</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls -->
+                <button class="carousel-btn carousel-prev" id="testimonialPrev" aria-label="Previous testimonial">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn carousel-next" id="testimonialNext" aria-label="Next testimonial">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <!-- Dots -->
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label anim-fade-up">
+                    <span class="label-line"></span>
+                    Contact
+                </div>
+                <h2 class="section-title anim-fade-up" data-delay="100">
+                    Let's <span class="text-gradient">Connect</span>
+                </h2>
+                <p class="section-subtitle anim-fade-up" data-delay="200">
+                    Have a project in mind? Let's work together to create something amazing.
+                </p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-cards">
+                    <div class="contact-card anim-fade-up" data-delay="100">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email Me</h4>
+                        <p>sanjusharp7@gmail.com</p>
+                    </div>
+                    <div class="contact-card anim-fade-up" data-delay="200">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>Call Me</h4>
+                        <p>+91 96006 21816</p>
+                    </div>
+                    <div class="contact-card anim-fade-up" data-delay="300">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Location</h4>
+                        <p>India</p>
+                    </div>
+                </div>
+                <form action="https://docs.google.com/forms/d/e/1FAIpQLSfV0TymB4vvJoLAt3ZSeFOM6AX9dCvrvOfQqXT8CQNpekdsRA/formResponse" class="contact-form anim-fade-up" data-delay="200" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input name="entry.999827423" type="text" id="name" placeholder=" " required>
+                            <label for="name">Your Name</label>
+                            <span class="form-line"></span>
+                        </div>
+                        <div class="form-group">
+                            <input name="entry.28428922" type="email" id="email" placeholder=" " required>
+                            <label for="email">Your Email</label>
+                            <span class="form-line"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input name="entry.1069894270" type="text" id="subject" placeholder=" " required>
+                        <label for="subject">Subject</label>
+                        <span class="form-line"></span>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="entry.1524656845" id="message" rows="5" placeholder=" " required></textarea>
+                        <label for="message">Your Message</label>
+                        <span class="form-line"></span>
+                    </div>
+                    <button type="submit" class="btn-primary btn-submit">
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-wave">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,50 C360,100 720,0 1080,50 C1260,75 1380,60 1440,50 L1440,100 L0,100 Z">
+                </path>
+            </svg>
+        </div>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo footer-logo">
+                        <span class="logo-bracket">&lt;</span>Sanju<span class="logo-dot">.</span>L<span
+                            class="logo-bracket">/&gt;</span>
+                    </a>
+                    <p>Crafting beautiful digital experiences through design and code.</p>
+                </div>
+                <div class="footer-links-col">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-links-col">
+                    <h4>Services</h4>
+                    <a href="#">Web Development</a>
+                    <a href="#">UI/UX Design</a>
+                    <a href="#">Poster Design</a>
+                    <a href="#">Graphic Design</a>
+                </div>
+                <div class="footer-social-col">
+                    <h4>Follow Me</h4>
+                    <div class="footer-socials">
+                        <a href="https://www.linkedin.com/in/sanju-l?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" aria-label="LinkedIn" class="social-btn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://github.com/Sanju-L" target="_blank" aria-label="GitHub" class="social-btn">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" aria-label="Twitter" class="social-btn">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+                        <a href="https://www.instagram.com/sanju_l_06?igsh=MXBjaXFucWRtMzF0Mw==" target="_blank" aria-label="Instagram" class="social-btn">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sanju L. All rights reserved.</p>
+                <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
+                    <i class="fas fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+        <img src="" alt="Enlarged project image" id="lightboxImg">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

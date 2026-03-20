@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Coming Soon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0000 0%, #330000 50%, #0d0000 100%);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Animated background spheres */
+        .sphere {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+        }
+
+        .sphere1 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #ff0000, #990000);
+            top: -100px;
+            left: -100px;
+            animation: float1 15s ease-in-out infinite;
+        }
+
+        .sphere2 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, #cc0000, #660000);
+            bottom: -50px;
+            right: -50px;
+            animation: float2 12s ease-in-out infinite;
+        }
+
+        .sphere3 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #ff3333, #330000);
+            top: 50%;
+            right: 5%;
+            animation: float3 18s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-30px, -30px); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-40px, 40px); }
+        }
+
+        .container {
+            z-index: 10;
+            text-align: center;
+            position: relative;
+        }
+
+        .title {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .title span {
+            background: linear-gradient(90deg, #ff0000 0%, #ff6666 50%, #cc0000 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientFlow 4s linear infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.5),
+                         0 0 40px rgba(255, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #ff0000;
+            margin: 30px 0;
+            letter-spacing: 2px;
+            font-weight: 300;
+            animation: slideIn 1s ease-out 0.3s both;
+            position: relative;
+            display: inline-block;
+        }
+
+        .subtitle::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            animation: expandWidth 1.5s ease-out 0.8s forwards;
+        }
+
+        @keyframes expandWidth {
+            to { width: 100%; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .countdown {
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .counter-box {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 1s ease-out forwards;
+        }
+
+        .counter-box:nth-child(1) { animation-delay: 0.5s; }
+        .counter-box:nth-child(2) { animation-delay: 0.7s; }
+        .counter-box:nth-child(3) { animation-delay: 0.9s; }
+        .counter-box:nth-child(4) { animation-delay: 1.1s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .counter-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 0, 0.3), transparent);
+            animation: shimmerMove 3s infinite;
+        }
+
+        @keyframes shimmerMove {
+            0% { transform: translate(-100%, -100%) rotate(45deg); }
+            100% { transform: translate(100%, 100%) rotate(45deg); }
+        }
+
+        .counter-number {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+
+        .counter-label {
+            font-size: 0.8rem;
+            color: #ff0000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-button {
+            margin-top: 50px;
+            padding: 15px 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+            animation: fadeIn 1.5s ease-out 1.2s both;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: buttonShine 2s infinite;
+        }
+
+        @keyframes buttonShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.6),
+                        0 0 60px rgba(255, 0, 0, 0.3);
+        }
+
+        .social-links {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            animation: fadeIn 1.5s ease-out 1.4s both;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #ff0000;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ff0000;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #ff0000;
+            z-index: -1;
+            transition: left 0.3s ease;
+        }
+
+        .social-icon:hover {
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+        }
+
+        .social-icon:hover::before {
+            left: 0;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .countdown {
+                gap: 10px;
+            }
+
+            .counter-box {
+                width: 70px;
+                height: 70px;
+            }
+
+            .counter-number {
+                font-size: 1.2rem;
+            }
+
+            .cta-button {
+                padding: 12px 35px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background elements -->
+    <div class="sphere sphere1"></div>
+    <div class="sphere sphere2"></div>
+    <div class="sphere sphere3"></div>
+
+    <!-- Main content -->
+    <div class="container">
+        <div class="title glow-text">
+            <span>NEXT PROJECT</span>
+        </div>
+
+        <h2 class="subtitle">Coming Soon</h2>
+        <div class="social-links">
+            <div class="social-icon">
+                <span>f</span>
+            </div>
+            <div class="social-icon">
+                <span>𝕏</span>
+            </div>
+            <div class="social-icon">
+                <span>in</span>
+            </div>
+            <div class="social-icon">
+                <span>📧</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update countdown
+        function updateCountdown() {
+            // You can set a target date here
+            const launchDate = new Date('2026-03-10').getTime();
+            
+            setInterval(() => {
+                const now = new Date().getTime();
+                const distance = launchDate - now;
+
+                if (distance > 0) {
+                    const weeks = Math.floor(distance / (1000 * 60 * 60 * 24 * 7));
+                    const days = Math.floor((distance % (1000 * 60 * 60 * 24 * 7)) / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+                    const boxes = document.querySelectorAll('.counter-number');
+                    boxes[0].textContent = weeks;
+                    boxes[1].textContent = days;
+                    boxes[2].textContent = hours;
+                    boxes[3].textContent = minutes;
+                }
+            }, 1000);
+        }
+
+        updateCountdown();
+
+        // Button click event
+        document.querySelector('.cta-button').addEventListener('click', () => {
+            alert('Thank you! We will notify you when the portfolio launches.');
+        });
+
+        // Social icon click events
+        document.querySelectorAll('.social-icon').forEach((icon, index) => {
+            icon.addEventListener('click', () => {
+                const links = [
+                    'https://facebook.com',
+                    'https://twitter.com',
+                    'https://linkedin.com',
+                    'mailto:hello@example.com'
+                ];
+                window.open(links[index], '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
